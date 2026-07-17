@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:oklch(97% 0.006 90);font-family:'Plus Jakarta Sans',sans-serif;color:oklch(20% 0.02 240);}
+  a{color:oklch(38% 0.07 230);}
+  a:hover{color:oklch(28% 0.07 230);}
+  textarea, input, select{outline:none;}
+  textarea:focus, input:focus, select:focus{border-color:oklch(60% 0.08 230) !important;}
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-thumb{background:oklch(85% 0.01 230);border-radius:8px;}
+</style>
+</helmet>
+
+<!-- LOGIN VIEW -->
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:oklch(16% 0.03 235);padding:24px;">
+    <div style="width:100%;max-width:400px;background:white;border-radius:18px;padding:40px 36px;box-shadow:0 30px 60px -30px oklch(0% 0 0 / 0.4);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:28px;">
+        <div style="width:38px;height:38px;border-radius:10px;background:oklch(38% 0.07 230);display:flex;align-items:center;justify-content:center;flex:none;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.2 2 4.5 5.6 4.1c2-.2 3.8.8 4.9 2.4C11.6 4.9 13.4 3.9 15.4 4.1c3.6.4 5.2 4.1 3.6 7.6C16.5 16.4 12 21 12 21z" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:17px;">Corpo &amp; Mente <span style="font-weight:500;color:oklch(50% 0.02 240);">· CRM</span></div>
+      </div>
+      <h1 style="font-family:'Sora',sans-serif;font-size:22px;font-weight:700;margin:0 0 6px;color:oklch(16% 0.02 240);">Bem-vindo(a) de volta</h1>
+      <p style="font-size:14px;color:oklch(48% 0.02 240);margin:0 0 26px;">Entre com suas credenciais da clínica.</p>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">E-mail</label>
+          <input value="{{ loginForm.email }}" onChange="{{ setLoginEmail }}" placeholder="voce@clinicacorpoemente.com" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:12px 14px;font-size:14.5px;font-family:inherit;" />
+        </div>
+        <div>
+          <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Senha</label>
+          <input type="password" value="{{ loginForm.senha }}" onChange="{{ setLoginSenha }}" placeholder="••••••••" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:12px 14px;font-size:14.5px;font-family:inherit;" />
+        </div>
+        <div>
+          <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Entrar como</label>
+          <select value="{{ loginForm.role }}" onChange="{{ setLoginRole }}" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:12px 14px;font-size:14.5px;font-family:inherit;background:white;">
+            <option value="psicologo">Psicólogo(a)</option>
+            <option value="recepcao">Recepção</option>
+            <option value="gestor">Gestor</option>
+          </select>
+        </div>
+        <button onClick="{{ doLogin }}" style="margin-top:6px;background:oklch(38% 0.07 230);color:white;border:none;border-radius:9px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;">Entrar</button>
+      </div>
+      <div style="text-align:center;margin-top:22px;"><a href="Site.dc.html" style="font-size:13px;color:oklch(50% 0.02 240);text-decoration:none;">← Voltar ao site</a></div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- APP SHELL -->
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;min-height:100vh;">
+
+  <!-- SIDEBAR -->
+  <div style="width:76px;flex:none;background:oklch(16% 0.03 235);display:flex;flex-direction:column;align-items:center;padding:20px 0;gap:6px;">
+    <div style="width:38px;height:38px;border-radius:10px;background:oklch(38% 0.07 230);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.2 2 4.5 5.6 4.1c2-.2 3.8.8 4.9 2.4C11.6 4.9 13.4 3.9 15.4 4.1c3.6.4 5.2 4.1 3.6 7.6C16.5 16.4 12 21 12 21z" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+    <sc-for list="{{ navItems }}" as="nav" hint-placeholder-count="3">
+      <button onClick="{{ nav.onClick }}" title="{{ nav.label }}" style="width:52px;height:52px;border-radius:12px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:{{ nav.bg }};">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="{{ nav.iconPath }}" stroke="{{ nav.iconColor }}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </sc-for>
+    <div style="margin-top:auto;">
+      <button onClick="{{ doLogout }}" title="Sair" style="width:52px;height:52px;border-radius:12px;border:none;cursor:pointer;background:transparent;display:flex;align-items:center;justify-content:center;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="oklch(65% 0.01 240)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+    <!-- TOP BAR -->
+    <div style="height:64px;flex:none;background:white;border-bottom:1px solid oklch(91% 0.01 230);display:flex;align-items:center;justify-content:space-between;padding:0 28px;">
+      <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px;color:oklch(18% 0.02 240);">{{ topbarTitle }}</div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="font-size:13.5px;color:oklch(45% 0.02 240);">{{ todayLabel }}</div>
+        <div style="width:1px;height:22px;background:oklch(90% 0.01 230);"></div>
+        <div style="width:34px;height:34px;border-radius:50%;background:oklch(94% 0.02 230);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:13px;color:oklch(38% 0.07 230);">{{ userInitials }}</div>
+        <div style="font-size:13.5px;font-weight:600;color:oklch(22% 0.02 240);">{{ userName }}</div>
+      </div>
+    </div>
+
+    <div style="flex:1;overflow:auto;">
+
+      <!-- QUEUE VIEW -->
+      <sc-if value="{{ isQueue }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:32px 28px;max-width:1100px;margin:0 auto;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
+            <div>
+              <h1 style="font-family:'Sora',sans-serif;font-size:22px;font-weight:700;margin:0 0 4px;">Fila de hoje</h1>
+              <div style="font-size:13.5px;color:oklch(48% 0.02 240);">{{ queueSummary }}</div>
+            </div>
+            <button onClick="{{ openCadastro }}" style="background:oklch(38% 0.07 230);color:white;border:none;border-radius:9px;padding:11px 18px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>
+              Novo paciente
+            </button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <sc-for list="{{ queue }}" as="p" hint-placeholder-count="4">
+              <div style="background:white;border:1px solid oklch(91% 0.01 230);border-radius:13px;padding:16px 20px;display:flex;align-items:center;gap:18px;">
+                <div style="width:44px;height:44px;border-radius:50%;background:oklch(94% 0.02 230);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;font-size:14px;color:oklch(38% 0.07 230);flex:none;">{{ p.initials }}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:600;font-size:14.5px;color:oklch(18% 0.02 240);">{{ p.name }}</div>
+                  <div style="font-size:13px;color:oklch(50% 0.02 240);">{{ p.age }} anos · {{ p.procedure }}</div>
+                </div>
+                <div style="font-size:13.5px;color:oklch(40% 0.02 240);width:70px;flex:none;">{{ p.time }}</div>
+                <div style="width:130px;flex:none;">
+                  <span style="font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:{{ p.statusBg }};color:{{ p.statusColor }};">{{ p.statusLabel }}</span>
+                </div>
+                <button onClick="{{ p.onStart }}" disabled="{{ p.done }}" style="background:{{ p.btnBg }};color:{{ p.btnColor }};border:{{ p.btnBorder }};border-radius:9px;padding:10px 16px;font-size:13.5px;font-weight:600;cursor:pointer;flex:none;font-family:inherit;">{{ p.btnLabel }}</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- CADASTRO VIEW -->
+      <sc-if value="{{ isCadastro }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:32px 28px;max-width:640px;margin:0 auto;">
+          <button onClick="{{ goQueue }}" style="background:none;border:none;cursor:pointer;color:oklch(45% 0.02 240);font-size:13.5px;margin-bottom:16px;padding:0;font-family:inherit;">← Voltar à fila</button>
+          <h1 style="font-family:'Sora',sans-serif;font-size:20px;font-weight:700;margin:0 0 20px;">Cadastrar novo paciente</h1>
+          <div style="background:white;border:1px solid oklch(91% 0.01 230);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Nome completo</label>
+              <input value="{{ cadastroForm.nome }}" onChange="{{ setCadNome }}" placeholder="Nome do paciente" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:12px 14px;font-size:14.5px;font-family:inherit;" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div>
+                <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Data de nascimento</label>
+                <input type="date" value="{{ cadastroForm.nascimento }}" onChange="{{ setCadNasc }}" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:12px 14px;font-size:14.5px;font-family:inherit;" />
+              </div>
+              <div>
+                <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Telefone</label>
+                <input value="{{ cadastroForm.telefone }}" onChange="{{ setCadTel }}" placeholder="(61) 90000-0000" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:12px 14px;font-size:14.5px;font-family:inherit;" />
+              </div>
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Convênio</label>
+              <select value="{{ cadastroForm.convenio }}" onChange="{{ setCadConvenio }}" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:12px 14px;font-size:14.5px;font-family:inherit;background:white;">
+                <option>Particular</option>
+                <option>Unimed</option>
+                <option>Bradesco Saúde</option>
+                <option>SulAmérica</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Especialidade solicitada</label>
+              <select value="{{ cadastroForm.especialidade }}" onChange="{{ setCadEsp }}" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:12px 14px;font-size:14.5px;font-family:inherit;background:white;">
+                <option>Psicologia</option>
+                <option>Neuropsicologia</option>
+                <option>Psicopedagogia</option>
+                <option>Fonoaudiologia</option>
+              </select>
+            </div>
+            <button onClick="{{ saveCadastro }}" style="margin-top:6px;background:oklch(38% 0.07 230);color:white;border:none;border-radius:9px;padding:13px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;">{{ cadastroSaveLabel }}</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- RELATORIOS VIEW -->
+      <sc-if value="{{ isRelatorios }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:32px 28px;max-width:1100px;margin:0 auto;">
+          <h1 style="font-family:'Sora',sans-serif;font-size:22px;font-weight:700;margin:0 0 22px;">Relatórios</h1>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px;">
+            <sc-for list="{{ statCards }}" as="c" hint-placeholder-count="4">
+              <div style="background:white;border:1px solid oklch(91% 0.01 230);border-radius:14px;padding:20px;">
+                <div style="font-size:12.5px;color:oklch(50% 0.02 240);margin-bottom:8px;">{{ c.label }}</div>
+                <div style="font-family:'Sora',sans-serif;font-size:24px;font-weight:700;color:oklch(18% 0.02 240);">{{ c.value }}</div>
+                <div style="font-size:12px;color:{{ c.deltaColor }};margin-top:6px;">{{ c.delta }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:white;border:1px solid oklch(91% 0.01 230);border-radius:14px;overflow:hidden;">
+            <div style="display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr;padding:14px 20px;background:oklch(97% 0.006 90);font-size:12.5px;font-weight:700;color:oklch(45% 0.02 240);">
+              <div>Profissional</div><div>Especialidade</div><div>Atendimentos</div><div>Receita</div>
+            </div>
+            <sc-for list="{{ reportRows }}" as="r" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr;padding:14px 20px;border-top:1px solid oklch(93% 0.01 230);font-size:13.5px;color:oklch(25% 0.02 240);align-items:center;">
+                <div style="font-weight:600;">{{ r.name }}</div><div>{{ r.spec }}</div><div>{{ r.count }}</div><div>{{ r.revenue }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ATENDIMENTO VIEW -->
+      <sc-if value="{{ isAtendimento }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:24px 28px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+            <button onClick="{{ backToQueue }}" style="background:none;border:none;cursor:pointer;color:oklch(45% 0.02 240);font-size:13.5px;padding:0;font-family:inherit;display:flex;align-items:center;gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="oklch(45% 0.02 240)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Fila
+            </button>
+            <div style="color:oklch(80% 0.01 230);">/</div>
+            <div style="font-size:13.5px;color:oklch(30% 0.02 240);">Atendimento</div>
+            <div style="color:oklch(80% 0.01 230);">/</div>
+            <div style="font-size:13.5px;font-weight:600;color:oklch(18% 0.02 240);">{{ activePatient.name }}</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.1fr 1.4fr 0.9fr;gap:18px;align-items:start;">
+
+            <!-- LEFT: session notes -->
+            <div style="background:white;border:1px solid oklch(91% 0.01 230);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:18px;">
+              <div>
+                <div style="font-size:13.5px;font-weight:700;color:oklch(20% 0.02 240);margin-bottom:10px;">Modelo de atendimento</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <sc-for list="{{ modelos }}" as="m" hint-placeholder-count="3">
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:oklch(30% 0.02 240);cursor:pointer;">
+                      <input type="radio" name="modelo" checked="{{ m.checked }}" onChange="{{ m.onSelect }}" style="accent-color:oklch(38% 0.07 230);width:15px;height:15px;" />
+                      {{ m.label }}
+                    </label>
+                  </sc-for>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                  <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);">Queixa principal</label>
+                  <span style="font-size:11.5px;color:oklch(60% 0.01 240);">{{ queixaCount }}/500</span>
+                </div>
+                <textarea value="{{ atendForm.queixa }}" onChange="{{ setQueixa }}" placeholder="Descreva a queixa relatada pelo paciente." rows="3" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:inherit;resize:vertical;"></textarea>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                  <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);">Registro de evolução</label>
+                  <span style="font-size:11.5px;color:oklch(60% 0.01 240);">{{ registroCount }}/3500</span>
+                </div>
+                <textarea value="{{ atendForm.registro }}" onChange="{{ setRegistro }}" placeholder="Descreva aqui o registro da sessão." rows="7" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:inherit;resize:vertical;"></textarea>
+              </div>
+              <div>
+                <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Hipótese diagnóstica (CID/DSM)</label>
+                <input value="{{ atendForm.hipotese }}" onChange="{{ setHipotese }}" placeholder="Ex: F41.1 - Ansiedade generalizada" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:inherit;" />
+              </div>
+            </div>
+
+            <!-- CENTER: tabs -->
+            <div style="background:white;border:1px solid oklch(91% 0.01 230);border-radius:14px;overflow:hidden;">
+              <div style="display:flex;border-bottom:1px solid oklch(91% 0.01 230);">
+                <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+                  <button onClick="{{ t.onClick }}" style="flex:1;padding:14px 10px;background:none;border:none;cursor:pointer;font-size:13.5px;font-weight:600;color:{{ t.color }};border-bottom:2px solid {{ t.borderColor }};font-family:inherit;">{{ t.label }}</button>
+                </sc-for>
+              </div>
+              <div style="padding:22px;min-height:420px;">
+
+                <sc-if value="{{ tabHistorico }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;flex-direction:column;gap:12px;">
+                    <sc-for list="{{ historico }}" as="h" hint-placeholder-count="3">
+                      <div style="border:1px solid oklch(92% 0.01 230);border-radius:11px;padding:14px 16px;">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                          <div style="font-weight:600;font-size:13.5px;color:oklch(20% 0.02 240);">{{ h.date }}</div>
+                          <div style="font-size:12.5px;color:oklch(50% 0.02 240);">{{ h.duration }}</div>
+                        </div>
+                        <div style="font-size:13px;color:oklch(38% 0.02 240);line-height:1.55;">{{ h.summary }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ tabPrescricao }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div>
+                      <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Buscar item (encaminhamento, exame, orientação)</label>
+                      <input value="{{ prescForm.busca }}" onChange="{{ setPrescBusca }}" placeholder="Busque por nome ou tipo" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:inherit;" />
+                    </div>
+                    <div>
+                      <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Indicação clínica</label>
+                      <textarea value="{{ prescForm.indicacao }}" onChange="{{ setPrescIndicacao }}" placeholder="Descreva a indicação clínica" rows="3" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:inherit;resize:vertical;"></textarea>
+                    </div>
+                    <sc-if value="{{ hasPrescItems }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:8px;">
+                        <sc-for list="{{ prescItems }}" as="it" hint-placeholder-count="2">
+                          <div style="display:flex;justify-content:space-between;align-items:center;background:oklch(97% 0.006 90);border-radius:9px;padding:10px 14px;font-size:13.5px;">
+                            <span>{{ it }}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <div style="display:flex;gap:10px;">
+                      <button onClick="{{ addPrescItem }}" style="flex:1;background:oklch(94% 0.02 230);color:oklch(30% 0.07 230);border:none;border-radius:9px;padding:12px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;">+ Adicionar ao pedido</button>
+                      <button onClick="{{ criarPedido }}" style="flex:1;background:oklch(38% 0.07 230);color:white;border:none;border-radius:9px;padding:12px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;">Criar encaminhamento</button>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ tabFaturamento }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:16px;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                      <div>
+                        <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Valor da sessão</label>
+                        <input value="{{ faturaForm.valor }}" onChange="{{ setFaturaValor }}" placeholder="R$ 0,00" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:inherit;" />
+                      </div>
+                      <div>
+                        <label style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);display:block;margin-bottom:6px;">Forma de pagamento</label>
+                        <select value="{{ faturaForm.forma }}" onChange="{{ setFaturaForma }}" style="width:100%;box-sizing:border-box;border:1px solid oklch(88% 0.01 230);border-radius:9px;padding:11px 13px;font-size:13.5px;font-family:inherit;background:white;">
+                          <option>Convênio</option>
+                          <option>Pix</option>
+                          <option>Cartão</option>
+                          <option>Dinheiro</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;background:oklch(97% 0.006 90);border-radius:9px;padding:14px 16px;">
+                      <span style="font-size:13px;font-weight:600;color:oklch(30% 0.02 240);">Status do pagamento:</span>
+                      <span style="font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:99px;background:{{ pagamentoStatusBg }};color:{{ pagamentoStatusColor }};">{{ pagamentoStatusLabel }}</span>
+                      <button onClick="{{ marcarPago }}" style="margin-left:auto;background:oklch(94% 0.02 230);color:oklch(30% 0.07 230);border:none;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;">Marcar como pago</button>
+                    </div>
+                    <button onClick="{{ gerarRecibo }}" style="background:oklch(38% 0.07 230);color:white;border:none;border-radius:9px;padding:12px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;">{{ reciboLabel }}</button>
+                  </div>
+                </sc-if>
+
+              </div>
+            </div>
+
+            <!-- RIGHT: patient / doctor / timer -->
+            <div style="display:flex;flex-direction:column;gap:14px;position:sticky;top:16px;">
+              <div style="background:oklch(16% 0.03 235);border-radius:14px;padding:18px 20px;text-align:center;">
+                <div style="font-size:12px;color:oklch(70% 0.01 240);margin-bottom:6px;">Tempo de atendimento</div>
+                <div style="font-family:'Sora',sans-serif;font-size:28px;font-weight:700;color:white;letter-spacing:.02em;margin-bottom:10px;">{{ timerDisplay }}</div>
+                <button onClick="{{ toggleTimer }}" style="background:oklch(28% 0.04 235);border:none;border-radius:8px;width:36px;height:36px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
+                  <sc-if value="{{ timerRunning }}" hint-placeholder-val="{{ true }}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+                  </sc-if>
+                  <sc-if value="{{ timerPaused }}" hint-placeholder-val="{{ false }}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"></path></svg>
+                  </sc-if>
+                </button>
+              </div>
+              <div style="background:white;border:1px solid oklch(91% 0.01 230);border-radius:14px;padding:20px;">
+                <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:oklch(48% 0.02 240);margin-bottom:12px;">Dados do paciente</div>
+                <div style="font-weight:700;font-size:15.5px;color:oklch(18% 0.02 240);margin-bottom:4px;">{{ activePatient.name }}</div>
+                <div style="font-size:13px;color:oklch(48% 0.02 240);margin-bottom:10px;">{{ activePatient.age }} anos</div>
+                <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:oklch(35% 0.02 240);">
+                  <div>Convênio: <strong>{{ activePatient.convenio }}</strong></div>
+                  <div>Telefone: <strong>{{ activePatient.telefone }}</strong></div>
+                  <div>Alergias: <strong>{{ activePatient.alergias }}</strong></div>
+                </div>
+                <button style="margin-top:14px;width:100%;background:oklch(94% 0.02 230);color:oklch(30% 0.07 230);border:none;border-radius:9px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Histórico completo</button>
+              </div>
+              <div style="background:white;border:1px solid oklch(91% 0.01 230);border-radius:14px;padding:20px;">
+                <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:oklch(48% 0.02 240);margin-bottom:12px;">Profissional</div>
+                <div style="font-weight:700;font-size:14.5px;color:oklch(18% 0.02 240);margin-bottom:3px;">{{ doctor.name }}</div>
+                <div style="font-size:12.5px;color:oklch(48% 0.02 240);">{{ doctor.crp }}</div>
+                <div style="font-size:12.5px;color:oklch(48% 0.02 240);">{{ doctor.spec }}</div>
+              </div>
+              <button onClick="{{ finalizarAtendimento }}" style="background:oklch(50% 0.14 25);color:white;border:none;border-radius:11px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">Finalizar atendimento</button>
+            </div>
+
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    view: 'login',
+    loginForm: { email: '', senha: '', role: 'psicologo' },
+    cadastroForm: { nome: '', nascimento: '', telefone: '', convenio: 'Particular', especialidade: 'Psicologia' },
+    cadastroSaved: false,
+    queue: [
+      { id: 1, name: 'Krishna Teles Nascimento', age: 22, procedure: 'Psicologia - Continuidade', time: '09:00', status: 'em_atendimento', convenio: 'Particular', telefone: '(61) 99123-4455', alergias: 'Não' },
+      { id: 2, name: 'Bruno Carvalho Reis', age: 34, procedure: 'Neuropsicologia - Avaliação', time: '09:40', status: 'aguardando', convenio: 'Unimed', telefone: '(61) 99876-1122', alergias: 'Não' },
+      { id: 3, name: 'Ana Luiza Ferreira', age: 8, procedure: 'Psicopedagogia', time: '10:20', status: 'aguardando', convenio: 'Particular', telefone: '(61) 98123-9988', alergias: 'Dipirona' },
+      { id: 4, name: 'Otávio Menezes Lima', age: 61, procedure: 'Psicologia - Primeira consulta', time: '08:20', status: 'concluido', convenio: 'Bradesco Saúde', telefone: '(61) 99001-7766', alergias: 'Não' },
+    ],
+    activePatientId: 1,
+    timerSeconds: 273,
+    timerRunning: true,
+    modeloAtendimento: 'livre',
+    atendForm: { queixa: '', registro: '', hipotese: '' },
+    tab: 'historico',
+    prescForm: { busca: '', indicacao: '' },
+    prescItems: [],
+    faturaForm: { valor: '180,00', forma: 'Convênio' },
+    pago: false,
+    reciboGerado: false,
+  };
+
+  doctor = { name: 'Dra. Ana Beatriz Souza', crp: 'CRP 06/123456', spec: 'Psicóloga Clínica' };
+
+  componentWillUnmount() { if (this.timerInt) clearInterval(this.timerInt); }
+  ensureTimer() {
+    if (this.timerInt) clearInterval(this.timerInt);
+    this.timerInt = setInterval(() => {
+      if (this.state.timerRunning) this.setState(s => ({ timerSeconds: s.timerSeconds + 1 }));
+    }, 1000);
+  }
+
+  doLogin = () => { this.setState({ view: 'queue' }); };
+  doLogout = () => { this.setState({ view: 'login' }); };
+  setLoginEmail = e => this.setState(s => ({ loginForm: { ...s.loginForm, email: e.target.value } }));
+  setLoginSenha = e => this.setState(s => ({ loginForm: { ...s.loginForm, senha: e.target.value } }));
+  setLoginRole = e => this.setState(s => ({ loginForm: { ...s.loginForm, role: e.target.value } }));
+
+  goQueue = () => this.setState({ view: 'queue' });
+  openCadastro = () => this.setState({ view: 'cadastro', cadastroSaved: false });
+  goRelatorios = () => this.setState({ view: 'relatorios' });
+
+  setCadNome = e => this.setState(s => ({ cadastroForm: { ...s.cadastroForm, nome: e.target.value } }));
+  setCadNasc = e => this.setState(s => ({ cadastroForm: { ...s.cadastroForm, nascimento: e.target.value } }));
+  setCadTel = e => this.setState(s => ({ cadastroForm: { ...s.cadastroForm, telefone: e.target.value } }));
+  setCadConvenio = e => this.setState(s => ({ cadastroForm: { ...s.cadastroForm, convenio: e.target.value } }));
+  setCadEsp = e => this.setState(s => ({ cadastroForm: { ...s.cadastroForm, especialidade: e.target.value } }));
+  saveCadastro = () => {
+    const f = this.state.cadastroForm;
+    if (!f.nome) return;
+    const novo = { id: Date.now(), name: f.nome, age: '—', procedure: f.especialidade, time: '—', status: 'aguardando', convenio: f.convenio, telefone: f.telefone, alergias: 'Não' };
+    this.setState(s => ({ queue: [...s.queue, novo], cadastroSaved: true, cadastroForm: { nome: '', nascimento: '', telefone: '', convenio: 'Particular', especialidade: 'Psicologia' } }));
+    setTimeout(() => this.setState({ view: 'queue' }), 700);
+  };
+
+  startAtendimento = (id) => {
+    this.setState({ view: 'atendimento', activePatientId: id, timerSeconds: 0, timerRunning: true, tab: 'historico', atendForm: { queixa: '', registro: '', hipotese: '' }, prescItems: [] });
+    this.ensureTimer();
+    this.setState(s => ({ queue: s.queue.map(p => p.id === id ? { ...p, status: 'em_atendimento' } : p) }));
+  };
+  backToQueue = () => { this.setState({ view: 'queue' }); if (this.timerInt) clearInterval(this.timerInt); };
+  toggleTimer = () => this.setState(s => ({ timerRunning: !s.timerRunning }));
+  finalizarAtendimento = () => {
+    const id = this.state.activePatientId;
+    this.setState(s => ({ queue: s.queue.map(p => p.id === id ? { ...p, status: 'concluido' } : p), view: 'queue' }));
+    if (this.timerInt) clearInterval(this.timerInt);
+  };
+
+  setTab = (tab) => this.setState({ tab });
+  setQueixa = e => this.setState(s => ({ atendForm: { ...s.atendForm, queixa: e.target.value.slice(0,500) } }));
+  setRegistro = e => this.setState(s => ({ atendForm: { ...s.atendForm, registro: e.target.value.slice(0,3500) } }));
+  setHipotese = e => this.setState(s => ({ atendForm: { ...s.atendForm, hipotese: e.target.value } }));
+  setModelo = (m) => this.setState({ modeloAtendimento: m });
+
+  setPrescBusca = e => this.setState(s => ({ prescForm: { ...s.prescForm, busca: e.target.value } }));
+  setPrescIndicacao = e => this.setState(s => ({ prescForm: { ...s.prescForm, indicacao: e.target.value } }));
+  addPrescItem = () => {
+    const v = this.state.prescForm.busca.trim();
+    if (!v) return;
+    this.setState(s => ({ prescItems: [...s.prescItems, v], prescForm: { ...s.prescForm, busca: '' } }));
+  };
+  criarPedido = () => { if (this.state.prescItems.length) this.setState({ prescItems: [] }); };
+
+  setFaturaValor = e => this.setState(s => ({ faturaForm: { ...s.faturaForm, valor: e.target.value } }));
+  setFaturaForma = e => this.setState(s => ({ faturaForm: { ...s.faturaForm, forma: e.target.value } }));
+  marcarPago = () => this.setState({ pago: true });
+  gerarRecibo = () => { this.setState({ reciboGerado: true }); setTimeout(() => this.setState({ reciboGerado: false }), 2000); };
+
+  fmtTime(s) {
+    const m = Math.floor(s / 60).toString().padStart(2, '0');
+    const sec = (s % 60).toString().padStart(2, '0');
+    return `${m}:${sec}`;
+  }
+
+  renderVals() {
+    const st = this.state;
+    const view = st.view;
+    const activePatient = st.queue.find(p => p.id === st.activePatientId) || st.queue[0];
+
+    const statusMap = {
+      aguardando: { label: 'Aguardando', bg: 'oklch(94% 0.02 230)', color: 'oklch(38% 0.07 230)' },
+      em_atendimento: { label: 'Em atendimento', bg: 'oklch(92% 0.06 90)', color: 'oklch(50% 0.1 70)' },
+      concluido: { label: 'Concluído', bg: 'oklch(92% 0.05 150)', color: 'oklch(45% 0.1 150)' },
+    };
+    const queue = st.queue.map(p => {
+      const sm = statusMap[p.status];
+      const initials = p.name.split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
+      const done = p.status === 'concluido';
+      const inProg = p.status === 'em_atendimento';
+      return {
+        ...p, initials, statusLabel: sm.label, statusBg: sm.bg, statusColor: sm.color, done,
+        btnLabel: done ? 'Concluído' : (inProg ? 'Continuar' : 'Iniciar'),
+        btnBg: done ? 'oklch(95% 0.005 90)' : 'oklch(38% 0.07 230)',
+        btnColor: done ? 'oklch(60% 0.01 240)' : 'white',
+        btnBorder: done ? '1px solid oklch(90% 0.01 230)' : 'none',
+        onStart: () => !done && this.startAtendimento(p.id),
+      };
+    });
+
+    const navItems = [
+      { label: 'Fila de hoje', bg: view === 'queue' ? 'oklch(38% 0.07 230)' : 'transparent',
+        iconPath: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z', iconColor: view==='queue' ? 'white' : 'oklch(65% 0.01 240)',
+        onClick: this.goQueue },
+      { label: 'Relatórios', bg: view === 'relatorios' ? 'oklch(38% 0.07 230)' : 'transparent',
+        iconPath: 'M3 3v18h18M7 15l4-5 3 3 5-6', iconColor: view==='relatorios' ? 'white' : 'oklch(65% 0.01 240)',
+        onClick: this.goRelatorios },
+      { label: 'Novo paciente', bg: view === 'cadastro' ? 'oklch(38% 0.07 230)' : 'transparent',
+        iconPath: 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM20 8v6M23 11h-6', iconColor: view==='cadastro' ? 'white' : 'oklch(65% 0.01 240)',
+        onClick: this.openCadastro },
+    ];
+
+    const roleLabel = { psicologo: 'Psicólogo(a)', recepcao: 'Recepção', gestor: 'Gestor' }[st.loginForm.role] || 'Equipe';
+    const titles = { queue: 'Fila de hoje', atendimento: 'Atendimento', cadastro: 'Novo paciente', relatorios: 'Relatórios' };
+
+    const modelos = [
+      { key: 'livre', label: 'Modelo livre' },
+      { key: 'primeira', label: 'Primeira consulta' },
+      { key: 'continuidade', label: 'Continuidade' },
+    ].map(m => ({ ...m, checked: st.modeloAtendimento === m.key, onSelect: () => this.setModelo(m.key) }));
+
+    const tabsDef = [
+      { key: 'historico', label: 'Prontuário' },
+      { key: 'prescricao', label: 'Prescrição' },
+      { key: 'faturamento', label: 'Faturamento' },
+    ];
+    const tabs = tabsDef.map(t => ({
+      label: t.label, onClick: () => this.setTab(t.key),
+      color: st.tab === t.key ? 'oklch(38% 0.07 230)' : 'oklch(50% 0.02 240)',
+      borderColor: st.tab === t.key ? 'oklch(38% 0.07 230)' : 'transparent',
+    }));
+
+    const historico = [
+      { date: '02/06/2026', duration: '48 min', summary: 'Primeira consulta. Paciente relata quadro de ansiedade generalizada relacionado a transição de carreira.' },
+      { date: '16/06/2026', duration: '52 min', summary: 'Sessão de continuidade. Boa adesão às técnicas de respiração propostas na sessão anterior.' },
+      { date: '30/06/2026', duration: '45 min', summary: 'Redução relatada dos sintomas de insônia. Ajuste no plano terapêutico.' },
+    ];
+
+    const statCards = [
+      { label: 'Atendimentos hoje', value: '12', delta: '+3 vs. ontem', deltaColor: 'oklch(45% 0.1 150)' },
+      { label: 'Receita do dia', value: 'R$ 2.140', delta: '+8% vs. semana', deltaColor: 'oklch(45% 0.1 150)' },
+      { label: 'Pacientes ativos', value: '86', delta: '+5 este mês', deltaColor: 'oklch(45% 0.1 150)' },
+      { label: 'Taxa de retorno', value: '74%', delta: '-2% vs. mês', deltaColor: 'oklch(50% 0.1 25)' },
+    ];
+    const reportRows = [
+      { name: 'Dra. Ana Beatriz Souza', spec: 'Psicologia', count: 34, revenue: 'R$ 6.120' },
+      { name: 'Dr. Felipe Andrade', spec: 'Neuropsicologia', count: 21, revenue: 'R$ 5.040' },
+      { name: 'Dra. Camila Ribeiro', spec: 'Psicopedagogia', count: 18, revenue: 'R$ 2.700' },
+      { name: 'Dr. Thiago Nunes', spec: 'Fonoaudiologia', count: 15, revenue: 'R$ 2.250' },
+    ];
+
+    return {
+      isLogin: view === 'login', isApp: view !== 'login',
+      isQueue: view === 'queue', isCadastro: view === 'cadastro', isRelatorios: view === 'relatorios', isAtendimento: view === 'atendimento',
+      loginForm: st.loginForm, setLoginEmail: this.setLoginEmail, setLoginSenha: this.setLoginSenha, setLoginRole: this.setLoginRole, doLogin: this.doLogin, doLogout: this.doLogout,
+      navItems, topbarTitle: titles[view] || '', todayLabel: 'Qui, 16 de julho de 2026', userInitials: roleLabel.slice(0,2).toUpperCase(), userName: roleLabel === 'Psicólogo(a)' ? this.doctor.name : roleLabel,
+      queueSummary: `${queue.filter(p=>p.status!=='concluido').length} pacientes restantes hoje`, queue, openCadastro: this.openCadastro,
+      cadastroForm: st.cadastroForm, setCadNome: this.setCadNome, setCadNasc: this.setCadNasc, setCadTel: this.setCadTel, setCadConvenio: this.setCadConvenio, setCadEsp: this.setCadEsp, saveCadastro: this.saveCadastro,
+      cadastroSaveLabel: st.cadastroSaved ? 'Paciente adicionado ✓' : 'Salvar paciente', goQueue: this.goQueue,
+      statCards, reportRows,
+      activePatient, doctor: this.doctor, backToQueue: this.backToQueue, finalizarAtendimento: this.finalizarAtendimento,
+      timerDisplay: this.fmtTime(st.timerSeconds), toggleTimer: this.toggleTimer,
+      timerRunning: st.timerRunning, timerPaused: !st.timerRunning,
+      modelos, queixaCount: st.atendForm.queixa.length, registroCount: st.atendForm.registro.length,
+      atendForm: st.atendForm, setQueixa: this.setQueixa, setRegistro: this.setRegistro, setHipotese: this.setHipotese,
+      tabs, tabHistorico: st.tab === 'historico', tabPrescricao: st.tab === 'prescricao', tabFaturamento: st.tab === 'faturamento',
+      historico,
+      prescForm: st.prescForm, setPrescBusca: this.setPrescBusca, setPrescIndicacao: this.setPrescIndicacao,
+      hasPrescItems: st.prescItems.length > 0, prescItems: st.prescItems, addPrescItem: this.addPrescItem, criarPedido: this.criarPedido,
+      faturaForm: st.faturaForm, setFaturaValor: this.setFaturaValor, setFaturaForma: this.setFaturaForma,
+      pagamentoStatusLabel: st.pago ? 'Pago' : 'Pendente', pagamentoStatusBg: st.pago ? 'oklch(92% 0.05 150)' : 'oklch(93% 0.05 60)', pagamentoStatusColor: st.pago ? 'oklch(45% 0.1 150)' : 'oklch(50% 0.1 60)',
+      marcarPago: this.marcarPago, gerarRecibo: this.gerarRecibo, reciboLabel: st.reciboGerado ? 'Recibo gerado ✓' : 'Gerar recibo',
+    };
+  }
+}
+
+</script>
+</body>
+</html>
